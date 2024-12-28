@@ -17,12 +17,13 @@ const DatePage = () => {
 
     useEffect(() => {
         // fecha y hora de la boda: 28 de diciembre de 2024 a las 5:30pm
-        const weddingDate = new Date(new Date().getFullYear(), 11, 28, 17, 30, 0) // mes 11 es diembre (los meses inician en 0)
+        const weddingDate = new Date(new Date().getFullYear(), 11, 28, 22, 30, 0) // mes 11 es diembre (los meses inician en 0)
 
         // función para actualizar el tiempo restante
         const updateCountdown = () => {
             const now = new Date()
             const timeDifference = weddingDate.getTime() - now.getTime()
+            console.log('timeDifference', timeDifference)
 
             if (timeDifference > 0) {
                 setTimeLeft({
@@ -59,22 +60,31 @@ const DatePage = () => {
                         <p>Cargando cuenta regresiva...</p>
                     ) : (
                         <>
-                            <div>
-                                <p className="text-[60px]">{timeLeft.days}</p>
-                                <p className="text-[10px] tracking-[0.1px] -mt-4">días</p>
-                            </div>
-                            <div>
-                                <p className="text-[60px]">{timeLeft.hours}</p>
-                                <p className="text-[10px] tracking-[0.1px] -mt-4">horas</p>
-                            </div>
-                            <div>
-                                <p className="text-[60px]">{timeLeft.minutes}</p>
-                                <p className="text-[10px] tracking-[0.1px] -mt-4">minutos</p>
-                            </div>
-                            <div>
-                                <p className="text-[60px]">{timeLeft.seconds}</p>
-                                <p className="text-[10px] tracking-[0.1px] -mt-4">segundos</p>
-                            </div>
+                            {timeLeft.days === 0 && timeLeft.hours === 0 && timeLeft.minutes === 0 && timeLeft.seconds === 0 ? (
+                                <div className="flex flex-col">
+                                    <p className="text-[28px]">¡ES HOY, ES HOY, ES HOY!</p>
+                                    <p className="text-[28px]">🍾🎉🥳</p>
+                                </div>
+                            ) : (
+                                <>
+                                    <div>
+                                        <p className="text-[60px]">{timeLeft.days}</p>
+                                        <p className="text-[10px] tracking-[0.1px] -mt-4">días</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-[60px]">{timeLeft.hours}</p>
+                                        <p className="text-[10px] tracking-[0.1px] -mt-4">horas</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-[60px]">{timeLeft.minutes}</p>
+                                        <p className="text-[10px] tracking-[0.1px] -mt-4">minutos</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-[60px]">{timeLeft.seconds}</p>
+                                        <p className="text-[10px] tracking-[0.1px] -mt-4">segundos</p>
+                                    </div>
+                                </>
+                            )}
                         </>
                     )}
                 </div>
