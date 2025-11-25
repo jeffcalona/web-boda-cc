@@ -2,11 +2,24 @@ import LogoIconCC from "@/components/ui/LogoIconCC";
 import Image from "next/image";
 import { Separator } from "@/components/ui/separator";
 import Portada from '/public/images/Portada.jpg'
+import AnillosIcon from "@/components/ui/AnillosIcon";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import Link from "next/link";
 
 export default function Home() {
   return (
     <main className="h-auto">
       <Image src={Portada} alt="Boda Camila y Camilo" layout="fill" objectFit="cover" />
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger asChild className='absolute top-8 right-8 z-30'>
+          <AnillosIcon className="transform cursor-pointer fill-white" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="mt-1 mr-2">
+          <DropdownMenuItem className="cursor-pointer">
+            <Link href='/admin/login'>Iniciar Sesión</Link>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
       <div className="bg-black w-full h-full absolute top-0 opacity-35 z-10" />
       <section className="w-full absolute top-0 z-20">
         <header className="flex justify-center pt-14">

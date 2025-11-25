@@ -15,7 +15,8 @@ const AuthNavbar = () => {
                 <Link href='/admin/login' className="text-slate-600 hover:text-black cursor-pointer">Iniciar sesión</Link>
                 :
                 lastSegment === 'login' ?
-                    <Link href='/admin/register' className="text-slate-600 hover:text-black cursor-pointer">Regístrate</Link>
+                    // <Link href='/admin/register' className="text-slate-600 hover:text-black cursor-pointer">Regístrate</Link>
+                    ''
                     :
                     <ButtonLogOut />
             }
